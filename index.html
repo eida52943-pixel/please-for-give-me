@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f4">
+  <meta name="description" content="رسالة حب واعتذار من ابن لأمه.">
+  <title>حقك عليا يا ست الكل ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --cream: #fff8f4;
+      --cream-deep: #f9eee7;
+      --blush: #f7dfe3;
+      --blush-strong: #efc8d0;
+      --rose: #833f53;
+      --rose-deep: #673143;
+      --gold: #c99c54;
+      --green: #66836a;
+      --green-dark: #4e6d54;
+      --ink-soft: #765d61;
+      --surface: rgba(255, 255, 255, .76);
+      --shadow: 0 18px 55px rgba(114, 59, 72, .11);
+      --line: rgba(131, 63, 83, .11);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --cream: #241d20;
+        --cream-deep: #302328;
+        --blush: #51343f;
+        --blush-strong: #704653;
+        --rose: #f1bdca;
+        --rose-deep: #ffe0e7;
+        --gold: #e2bd78;
+        --green: #93b394;
+        --green-dark: #b4d2b5;
+        --ink-soft: #d3bfc3;
+        --surface: rgba(55, 39, 45, .83);
+        --shadow: 0 18px 55px rgba(0, 0, 0, .24);
+        --line: rgba(241, 189, 202, .15);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--rose-deep);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(247, 223, 227, .78), transparent 34rem),
+        radial-gradient(ellipse at 88% 40%, rgba(245, 230, 202, .55), transparent 30rem),
+        var(--cream);
+      font-family: "Cairo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      width: min(100% - 36px, 950px);
+      margin-inline: auto;
+      padding: 45px 0 36px;
+    }
+
+    .petals { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+    .petal {
+      position: absolute;
+      bottom: -50px;
+      width: 14px;
+      height: 20px;
+      border-radius: 80% 10% 80% 10%;
+      background: rgba(207, 135, 151, .22);
+      animation: drift-up linear infinite;
+    }
+    .petal:nth-child(1) { left: 8%; animation-duration: 17s; animation-delay: -3s; }
+    .petal:nth-child(2) { left: 23%; animation-duration: 21s; animation-delay: -14s; transform: scale(.7); }
+    .petal:nth-child(3) { left: 48%; animation-duration: 19s; animation-delay: -8s; }
+    .petal:nth-child(4) { left: 71%; animation-duration: 23s; animation-delay: -17s; transform: scale(.8); }
+    .petal:nth-child(5) { left: 91%; animation-duration: 18s; animation-delay: -11s; }
+
+    .hero {
+      min-height: 360px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      text-align: center;
+      padding: 15px 12px 30px;
+      animation: appear .85s both;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: .86rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--rose);
+      font-size: clamp(2.2rem, 7vw, 4.25rem);
+      line-height: 1.35;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      max-width: 630px;
+      margin: 13px auto 0;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      line-height: 2;
+      text-wrap: pretty;
+    }
+
+    .heart-wrap {
+      display: grid;
+      place-items: center;
+      width: 77px;
+      height: 77px;
+      margin-top: 21px;
+      border: 1px solid rgba(201, 156, 84, .32);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 8px 26px rgba(131, 63, 83, .1);
+      animation: heartbeat 2.1s ease-in-out infinite;
+    }
+
+    .heart-wrap svg { width: 38px; height: 38px; fill: #d98596; }
+
+    .section-heading { margin: 0 0 7px; text-align: center; color: var(--rose); font-size: clamp(1.45rem, 4vw, 1.85rem); }
+    .section-note { margin: 0 0 22px; text-align: center; color: var(--ink-soft); font-size: .96rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0 0 55px;
+    }
+
+    .apology-card {
+      position: relative;
+      min-height: 190px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      color: var(--rose-deep);
+      text-align: right;
+      background: var(--surface);
+      box-shadow: 0 9px 28px rgba(114, 59, 72, .06);
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .apology-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(201, 156, 84, .4); }
+    .apology-card:focus-visible, .button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .card-inner {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 25px 23px;
+    }
+
+    .card-icon { margin-bottom: 12px; color: var(--gold); font-size: 1.3rem; }
+    .card-title { font-size: 1.12rem; font-weight: 800; }
+    .card-hint { margin-top: 4px; color: var(--ink-soft); font-size: .8rem; }
+    .card-message {
+      display: none;
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: .91rem;
+      line-height: 1.9;
+      animation: appear .35s ease both;
+    }
+    .apology-card[aria-expanded="true"] { background: var(--cream-deep); }
+    .apology-card[aria-expanded="true"] .card-hint { display: none; }
+    .apology-card[aria-expanded="true"] .card-message { display: block; }
+
+    .forgiveness {
+      position: relative;
+      padding: 35px 20px 36px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      text-align: center;
+      background: linear-gradient(145deg, var(--surface), rgba(247, 223, 227, .42));
+      box-shadow: var(--shadow);
+    }
+
+    .forgiveness h2 { margin: 0; color: var(--rose); font-size: clamp(1.45rem, 5vw, 2rem); }
+    .forgiveness > p { margin: 6px 0 22px; color: var(--ink-soft); font-size: .94rem; }
+    .buttons { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 13px; }
+
+    .button {
+      min-height: 52px;
+      padding: 11px 22px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button-yes {
+      color: #fffdf9;
+      background: var(--green);
+      box-shadow: 0 8px 20px rgba(78, 109, 84, .22);
+    }
+    .button-yes:hover { background: var(--green-dark); box-shadow: 0 10px 24px rgba(78, 109, 84, .28); }
+    .button-not-yet {
+      color: var(--rose);
+      border: 1px solid rgba(131, 63, 83, .17);
+      background: var(--surface);
+    }
+    .button-not-yet:active { transform: scale(.96); }
+
+    .playful-reply { min-height: 27px; margin: 12px 0 0 !important; color: var(--gold) !important; font-weight: 700; }
+
+    .voucher {
+      display: none;
+      max-width: 620px;
+      margin: 26px auto 0;
+      padding: 23px 24px;
+      border: 1px dashed var(--gold);
+      border-radius: 20px;
+      color: var(--rose-deep);
+      background: rgba(255, 248, 244, .58);
+      animation: appear .65s ease both;
+    }
+    .voucher.is-visible { display: block; }
+    .voucher-label { margin: 0 0 5px; color: var(--gold); font-size: .82rem; font-weight: 700; }
+    .voucher p:last-child { margin: 0; font-weight: 700; line-height: 1.9; }
+
+    .footer { margin-top: 26px; color: var(--ink-soft); font-size: .79rem; text-align: center; opacity: .8; }
+    .burst-heart {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      font-size: 23px;
+      animation: burst 1.25s ease-out forwards;
+    }
+
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.08); } 24% { transform: scale(1); } 36% { transform: scale(1.06); } }
+    @keyframes drift-up { 0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; } 12% { opacity: .8; } 100% { transform: translate3d(60px, -110vh, 0) rotate(300deg); opacity: 0; } }
+    @keyframes burst { 0% { opacity: 0; transform: translate(0, 0) scale(.5) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.5) rotate(var(--r)); } }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 28px, 500px); padding-top: 20px; }
+      .hero { min-height: 340px; padding-inline: 5px; }
+      .cards { grid-template-columns: 1fr; gap: 11px; margin-bottom: 42px; }
+      .apology-card, .card-inner { min-height: 112px; }
+      .card-inner { position: relative; padding: 18px 19px; }
+      .card-icon { position: absolute; left: 18px; top: 17px; margin: 0; }
+      .card-title { padding-left: 32px; }
+      .card-message { margin-top: 7px; }
+      .forgiveness { padding: 28px 15px 29px; border-radius: 24px; }
+      .button { width: 100%; max-width: 320px; }
+      .buttons { gap: 10px; }
+      .voucher { padding: 19px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .petals { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">من قلب ابنك ❤️</p>
+      <h1>حقك عليا يا ست الكل ❤️</h1>
+      <p class="subtitle">أنا آسف إني عليت صوتي.. إنتي أغلى حاجة في حياتي ومقدرش على زعلك.</p>
+      <div class="heart-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img"><path d="M12 21s-8.3-5.3-10.4-10C-1 5.7 5.2.7 10 4.2c.8.6 1.5 1.4 2 2.3.5-.9 1.2-1.7 2-2.3C18.8.7 25 5.7 22.4 11 20.3 15.7 12 21 12 21Z"/></svg>
+      </div>
+    </header>
+
+    <section aria-labelledby="apology-title">
+      <h2 class="section-heading" id="apology-title">كلمتين من قلبي ليكي</h2>
+      <p class="section-note">دوسي على كل كارت.. جواه كلام نفسي أقولهولك</p>
+      <div class="cards">
+        <button class="apology-card" type="button" aria-expanded="false">
+          <span class="card-inner">
+            <span class="card-icon" aria-hidden="true">✿</span>
+            <span class="card-title">ليه أنا آسف؟</span>
+            <span class="card-hint">دوسي عشان تعرفي ❤️</span>
+            <span class="card-message">لإن صوتي مكنش ينفع يعلى عليكي أبداً مهما كان السبب، إنتي تعبتي عشاني كتير.</span>
+          </span>
+        </button>
+        <button class="apology-card" type="button" aria-expanded="false">
+          <span class="card-inner">
+            <span class="card-icon" aria-hidden="true">♡</span>
+            <span class="card-title">قيمتك عندي</span>
+            <span class="card-hint">دوسي عشان تعرفي ❤️</span>
+            <span class="card-message">زعلك بيكسرني، ورضاكي هو اللي بينورلي حياتي وطريقي.</span>
+          </span>
+        </button>
+        <button class="apology-card" type="button" aria-expanded="false">
+          <span class="card-inner">
+            <span class="card-icon" aria-hidden="true">✧</span>
+            <span class="card-title">وعد مني</span>
+            <span class="card-hint">دوسي عشان تعرفي ❤️</span>
+            <span class="card-message">أوعدك أكون أهدى وأبر بيكي أكتر، ومش هكرر ده تاني أبداً.</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="forgiveness" aria-labelledby="forgiveness-title">
+      <h2 id="forgiveness-title">صافي يا لبن؟ هتسامحيني يا أمي؟ 🥺</h2>
+      <p>وعد مني أسمعك وأقدّرك زي ما تستاهلي دايماً</p>
+      <div class="buttons">
+        <button class="button button-yes" id="forgive" type="button">مسامحاك يا حبيبي ❤️</button>
+        <button class="button button-not-yet" id="not-yet" type="button">لسه زعلانة شوية 😒</button>
+      </div>
+      <p class="playful-reply" id="playful-reply" aria-live="polite"></p>
+      <div class="voucher" id="voucher" role="status" aria-live="polite">
+        <p class="voucher-label">🎟️ كوبون حب صالح على طول</p>
+        <p>كوبون مفتوح: عزومة على أكلة بتحبيها أو خروجة حلوة على حسابي + بوسة على راسك ❤️</p>
+      </div>
+    </section>
+    <footer class="footer">بحبك قد الدنيا يا أمي ❤️</footer>
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll(".apology-card");
+    const forgiveButton = document.querySelector("#forgive");
+    const notYetButton = document.querySelector("#not-yet");
+    const playfulReply = document.querySelector("#playful-reply");
+    const voucher = document.querySelector("#voucher");
+    const playfulMessages = ["طب فكري تاني! 🥺", "عشان خاطري يا أمي! ❤️", "مفيش زعل بينا! 🤗", "طيب هجيبلك اللي بتحبيه! 🍰"];
+    let playfulMessageIndex = 0;
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const isExpanded = card.getAttribute("aria-expanded") === "true";
+        card.setAttribute("aria-expanded", String(!isExpanded));
+      });
+    });
+
+    notYetButton.addEventListener("click", () => {
+      playfulReply.textContent = playfulMessages[playfulMessageIndex % playfulMessages.length];
+      playfulMessageIndex += 1;
+      notYetButton.animate(
+        [{ transform: "translateX(0) scale(1)" }, { transform: "translateX(-8px) scale(.97)" }, { transform: "translateX(0) scale(1)" }],
+        { duration: 380, easing: "ease-out" }
+      );
+    });
+
+    function showHeartBurst() {
+      const symbols = ["❤️", "💗", "💕", "🌸", "✨"];
+      for (let index = 0; index < 24; index += 1) {
+        const heart = document.createElement("span");
+        const angle = (Math.PI * 2 * index) / 24;
+        const distance = 90 + Math.random() * 150;
+        heart.className = "burst-heart";
+        heart.textContent = symbols[index % symbols.length];
+        heart.style.left = `${window.innerWidth / 2}px`;
+        heart.style.top = `${window.innerHeight * .63}px`;
+        heart.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+        heart.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+        heart.style.setProperty("--r", `${Math.random() * 90 - 45}deg`);
+        document.body.appendChild(heart);
+        heart.addEventListener("animationend", () => heart.remove(), { once: true });
+      }
+    }
+
+    forgiveButton.addEventListener("click", () => {
+      voucher.classList.add("is-visible");
+      playfulReply.textContent = "أحلى ماما في الدنيا! بحبك أوي ❤️";
+      voucher.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (typeof window.confetti === "function") {
+        window.confetti({ particleCount: 110, spread: 78, origin: { y: 0.72 }, colors: ["#d98596", "#efc8d0", "#c99c54", "#66836a"] });
+        window.setTimeout(() => window.confetti({ particleCount: 55, spread: 105, origin: { y: 0.68 }, colors: ["#d98596", "#efc8d0", "#c99c54"] }), 250);
+      } else {
+        showHeartBurst();
+      }
+    });
+  </script>
+</body>
+</html>
